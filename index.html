@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Claude</title>
+  <style>
+    :root { --bg: #191919; --surface: #262624; --accent: #d97757; --text: #ececec; --muted: #9b9a97; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100dvh; }
+    header { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e2e2c; }
+    header h1 { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 500; }
+    #badge { font-size: 0.72rem; background: var(--surface); color: var(--accent); padding: 4px 10px; border-radius: 12px; border: 1px solid #3a3a37; }
+    #chat { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+    .msg { max-width: 88%; line-height: 1.55; font-size: 0.96rem; white-space: pre-wrap; word-wrap: break-word; }
+    .user { align-self: flex-end; background: var(--surface); padding: 12px 16px; border-radius: 18px; }
+    .ai { align-self: flex-start; font-family: Georgia, serif; color: #f4f3ef; }
+    #input-area { padding: 12px 16px 20px; background: var(--bg); }
+    .box { display: flex; align-items: flex-end; background: var(--surface); border: 1px solid #3a3a37; border-radius: 22px; padding: 8px 12px; gap: 8px; }
+    textarea { flex: 1; background: transparent; border: none; color: var(--text); font-size: 1rem; resize: none; max-height: 120px; outline: none; padding: 6px 4px; }
+    button { background: var(--accent); color: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-weight: bold; cursor: pointer; flex-shrink: 0; }
+    button:disabled { opacity: 0.4; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Claude</h1>
+    <span id="badge">Auto-Router Ready</span>
+  </header>
+
+  <div id="chat">
+    <div class="msg ai">Good evening. How can I help you today?</div>
+  </div>
+
+  <div id="input-area">
+    <div class="box">
+      <textarea id="prompt" rows="1" placeholder="Reply to Claude..."></textarea>
+      <button id="send" onclick="sendMsg()">↑</button>
+    </div>
+  </div>
+
+  <script>
+    const WORKER_URL = "myclaude.jasper-esclamado02.workers.dev";
+    const history = [];
+    const chat = document.getElementById("chat");
+    const promptEl = document.getElementById("prompt");
+    const sendBtn = document.getElementById("send");
+    const badge = document.getElementById("badge");
+
+    promptEl.addEventListener("input", () => {
+      promptEl.style.height = "auto";
+      promptEl.style.height = promptEl.scrollHeight + "px";
+    });
+
+    async function sendMsg() {
+      const text = promptEl.value.trim();
+      if (!text) return;
+
+      appendMsg(text, "user");
+      history.push({ role: "user", content: text });
+      promptEl.value = "";
+      promptEl.style.height = "auto";
+      sendBtn.disabled = true;
+      badge.textContent = "Thinking...";
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history }),
+        });
+        const data = await res.json();
+        if (data.reply) {
+          appendMsg(data.reply, "ai");
+          history.push({ role: "assistant", content: data.reply });
+          badge.textContent = `Via ${data.provider}`;
+        } else {
+          appendMsg("Error: " + (data.error || "No response"), "ai");
+          badge.textContent = "Error";
+        }
+      } catch (err) {
+        appendMsg("Network error connecting to router.", "ai");
+        badge.textContent = "Offline";
+      }
+      sendBtn.disabled = false;
+    }
+
+    function appendMsg(text, cls) {
+      const div = document.createElement("div");
+      div.className = `msg ${cls}`;
+      div.textContent = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+</body>
+</html>
