@@ -1,0 +1,6 @@
+{
+  "appId": "com.custom.claude.router",
+  "appName": "Claude",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
