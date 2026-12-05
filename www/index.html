@@ -783,158 +783,55 @@ body.code #addm .repo{display:block}
   .mpill .ml{max-width:86px}
 }
 
-/* === Modular Skills System Additions === */
-#bar{position:relative}
-.sk-pill{gap:5px;padding:6px 9px}
-.sk-pill svg{width:15px;height:15px;stroke:var(--acc);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.sk-pill.has-active{border-color:var(--acc);background:rgba(217,119,87,.12);color:var(--acc2)}
-.sk-badge{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:17px;
-  height:17px;
-  padding:0 5px;
-  border-radius:999px;
-  background:var(--acc);
-  color:#171716;
-  font-size:11px;
-  font-weight:700;
-  line-height:1;
-}
-.sk-badge[hidden]{display:none}
-.sk-drawer-row{width:100%;text-align:left}
-.sk-drawer-row:active{background:var(--surf2)}
-.sk-drawer-chev{color:var(--mut);font-size:20px;line-height:1;padding-left:6px}
-#skillsSheet{
-  left:0;
-  right:0;
-  bottom:0;
-  max-width:720px;
-  margin:auto;
-  transform:translateY(106%);
-  border-bottom:0;
-  border-radius:24px 24px 0 0;
-  padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 18px);
-  max-height:86%;
-  overflow-y:auto;
-}
-#skillsSheet.open{transform:translateY(0)}
-#skFormWrap{
-  background:var(--surf);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:12px 14px 14px;
-  margin-bottom:12px;
-  animation:msgIn .26s var(--spring) both;
-}
-#skFormWrap label.f:first-of-type{margin-top:2px}
-#skBody{font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;min-height:110px}
-.sk-form-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
-.sk-card{
+/* === GitHub Link Skills Additions === */
+.sk-add-box{
   background:var(--surf);
   border:1px solid rgba(54,54,50,.65);
   border-radius:14px;
-  padding:12px 14px;
-  margin-bottom:8px;
-  transition:border-color .2s ease,background-color .2s ease;
+  padding:10px 12px 12px;
+  margin-bottom:10px;
 }
-.sk-card.active{
-  border-color:var(--acc);
-  background:rgba(217,119,87,.09);
-}
-.sk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.sk-meta{flex:1;min-width:0}
-.sk-title-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.sk-name{font-weight:600;font-size:15px;color:var(--tx)}
-.sk-trig{
-  font:12px ui-monospace,SFMono-Regular,Menlo,monospace;
-  color:var(--acc2);
-  background:rgba(217,119,87,.14);
-  border:1px solid rgba(217,119,87,.3);
-  border-radius:7px;
-  padding:1px 6px;
-}
-.sk-tag{
-  font-size:10.5px;
-  color:var(--mut);
-  background:var(--surf2);
-  border:1px solid var(--line);
-  border-radius:6px;
-  padding:1px 5px;
-  text-transform:uppercase;
-  letter-spacing:.4px;
-}
-.sk-desc{
-  margin-top:4px;
-  font-size:12.5px;
-  color:var(--mut);
-  line-height:1.4;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
-}
-.sk-acts{display:flex;gap:6px;margin-top:8px}
-.sk-acts button{
-  font-size:12px;
-  padding:4px 9px;
-  border-radius:8px;
-  background:var(--surf2);
-  border:1px solid var(--line);
-  color:var(--tx);
-}
-.sk-acts .sk-del{color:var(--acc2);border-color:rgba(217,119,87,.35)}
-#slashMenu{
-  position:absolute;
-  left:12px;
-  right:12px;
-  bottom:calc(100% + 4px);
-  z-index:42;
-  background:var(--surf2);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:6px;
-  max-height:240px;
-  overflow-y:auto;
-  box-shadow:0 12px 32px rgba(0,0,0,.52);
-  opacity:0;
-  transform:translateY(8px) scale(.97);
-  pointer-events:none;
-  transition:transform .22s var(--spring),opacity .18s ease;
-}
-#slashMenu.open{
-  opacity:1;
-  transform:translateY(0) scale(1);
-  pointer-events:auto;
-}
-.sm-hdr{
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.5px;
-  color:var(--mut);
-  padding:4px 10px 6px;
-  font-weight:600;
-}
-.sm-item{
-  display:flex;
-  align-items:center;
-  gap:10px;
+.sk-add-box label.f{margin:8px 0 4px}
+.sk-add-box label.f:first-child{margin-top:0}
+.sk-add-box input{
   width:100%;
-  text-align:left;
-  padding:9px 10px;
+  background:var(--bg);
+  border:1px solid var(--line);
   border-radius:10px;
+  padding:9px 11px;
+  color:var(--tx);
+  font:inherit;
+  font-size:14px;
+  outline:0;
+  transition:border-color .2s ease;
 }
-.sm-item:active,.sm-item.hi{background:var(--surf)}
-.sm-item .sm-main{flex:1;min-width:0}
-.sm-item .sm-row{display:flex;align-items:center;gap:6px}
-.sm-item .sm-name{font-size:14px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sm-item .sm-sub{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
-.sm-dot{width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
-@media (max-width:420px){
-  .skw{display:none}
-  .sk-pill{padding:6px 8px}
+.sk-add-box input:focus{border-color:var(--acc)}
+.sk-add-row{display:flex;gap:8px;margin-top:10px;align-items:center}
+.sk-add-row input{flex:1;min-width:0}
+.sk-add-row .btn{padding:9px 14px;white-space:nowrap}
+.sk-add-row .btn:disabled{opacity:.5;transform:none}
+.sk-row{padding:11px 12px;gap:8px}
+.sk-row .sk-info{flex:1;min-width:0}
+.sk-row .sk-nm{font-size:14.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-row small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-row-ctrl{display:flex;align-items:center;gap:6px;flex:none}
+.sk-icbtn{
+  width:30px;
+  height:30px;
+  border-radius:9px;
+  background:var(--surf2);
+  border:1px solid var(--line);
+  color:var(--mut);
+  display:grid;
+  place-items:center;
+  font-size:15px;
+  line-height:1;
 }
+.sk-icbtn:active{background:var(--bg);color:var(--tx)}
+.sk-icbtn.del:active{color:var(--acc2);border-color:rgba(217,119,87,.5)}
+.sk-icbtn.spin svg{animation:skSpin .8s linear infinite}
+.sk-icbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes skSpin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -943,7 +840,6 @@ body.code #addm .repo{display:block}
     <header>
       <button class="ib" id="menu" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
       <h1>Claude</h1>
-      <button class="mpill sk-pill" id="skillsBtn" aria-label="Skills"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg><span class="skw">Skills</span><span class="sk-badge" id="skillsBadge" hidden>0</span></button>
       <button class="mpill" data-m aria-label="Choose model"><span class="ml">Auto</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
       <button class="pill" id="codeSw" aria-label="Claude Code Mode">&lt;/&gt;<span class="cw">&nbsp;Code</span><span class="sw"></span></button>
       <button class="ib" id="newchat" aria-label="New chat"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>
@@ -966,7 +862,6 @@ body.code #addm .repo{display:block}
   </div>
 
   <div id="bar">
-    <div id="slashMenu" role="listbox" aria-label="Skills slash commands"></div>
     <div id="atts"></div>
     <div id="box">
       <button class="ib" id="plus" aria-label="Add file"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -997,7 +892,17 @@ body.code #addm .repo{display:block}
     <textarea id="sysT" rows="4" placeholder="You are a helpful coding assistant."></textarea>
   </div>
 
-  <button class="row sk-drawer-row" id="drawerSkillsBtn" type="button"><div>Skills<small id="drawerSkillsSub">Manage starter &amp; custom SKILL.md</small></div><span class="sk-drawer-chev">›</span></button>
+  <div class="grp">Skills (GitHub)</div>
+  <div class="sk-add-box">
+    <label class="f" for="skUrl">GitHub Skill URL</label>
+    <input id="skUrl" type="url" placeholder="https://github.com/owner/repo/tree/main/skills/my-skill" autocomplete="off" autocapitalize="off">
+    <div class="sk-add-row">
+      <input id="skLabel" type="text" placeholder="Optional short name" autocomplete="off">
+      <button class="btn" id="addSkillBtn" type="button">Add Skill</button>
+    </div>
+  </div>
+  <div id="ghSkillList"></div>
+  <p class="note" id="ghSkillEmpty" style="padding-top:2px">Paste a GitHub SKILL.md, raw URL, or skill folder link above. Enabled skills are sent as <span class="ic">skillPrompt</span>.</p>
   <div class="grp">Fallback model priority</div>
   <div id="fbList"></div>
   <p class="note" style="padding-top:2px">Top model is tried first. Your Worker moves down the list if one fails.</p>
@@ -1054,34 +959,6 @@ body.code #addm .repo{display:block}
     <label class="f" for="codeSel">Coder</label>
     <select id="codeSel"></select>
   </div>
-</section>
-
-<section class="sheet" id="skillsSheet">
-  <div class="handle"></div>
-  <div class="sh">
-    <h3>Skills</h3>
-    <div style="display:flex;gap:6px;align-items:center">
-      <button class="btn" id="toggleSkForm" type="button">+ Create Custom Skill</button>
-      <button class="ib" id="closeS" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-  </div>
-  <div id="skFormWrap" style="display:none">
-    <form id="skForm">
-      <input type="hidden" id="skEditId" value="">
-      <label class="f" for="skName">Skill Name</label>
-      <input id="skName" type="text" placeholder="e.g. Capacitor Expert" autocomplete="off" required>
-      <label class="f" for="skTrigger">Slash Trigger</label>
-      <input id="skTrigger" type="text" placeholder="e.g. cap (invoked as /cap)" autocomplete="off" autocapitalize="off" required>
-      <label class="f" for="skBody">Markdown Instructions (SKILL.md)</label>
-      <textarea id="skBody" rows="6" placeholder="Paste raw SKILL.md Markdown instructions here…" required></textarea>
-      <div class="sk-form-acts">
-        <button class="btn ghost" id="cancelSkForm" type="button">Cancel</button>
-        <button class="btn" id="saveSkBtn" type="submit">Save Skill</button>
-      </div>
-    </form>
-  </div>
-  <div id="skList"></div>
-  <p class="note" style="padding-top:4px">Toggle one or multiple skills active at once, or type <span class="ic">/</span> at the start of a message to invoke any skill on demand.</p>
 </section>
 
 <div id="toast"></div>
@@ -1748,7 +1625,7 @@ async function ask(url,h,m,opts={}){
     webSearch:Boolean(S.web)
   };
   if(opts.role)body.role=opts.role;
-  const skillPrompt=typeof buildSkillPrompt==='function'?buildSkillPrompt(h):'';
+  const skillPrompt=typeof buildSkillPrompt==='function'?buildSkillPrompt():'';
   if(skillPrompt)body.skillPrompt=skillPrompt;
   const r=await fetch(url,{
     method:'POST',
@@ -1908,416 +1785,299 @@ $('#newchat').onclick=()=>{
   $('#msgs').innerHTML='<div id="empty"><div class="star">✺</div><h2>How can I help?</h2><div id="emptyS">Ask anything. Flip on Code to work directly on your GitHub repo.</div></div>';
 };
 
-/* === Modular Skills System === */
-const BUILTIN_SKILLS=[
-  {
-    id:'builtin_code_architect',
-    name:'Code Architect',
-    trigger:'architect',
-    summary:'Writes complete, clean, modular production code with zero placeholders',
-    builtin:true,
-    instructions:[
-      '# Code Architect',
-      '- Write complete, clean, modular, production-ready code with zero placeholders, zero `// ... existing code ...` shortcuts, and zero truncation.',
-      '- Preserve all existing APIs, contracts, and working behavior unless explicitly asked to change them.',
-      '- Structure code cleanly with clear separation of concerns, defensive error handling, and concise inline comments only where non-obvious.'
-    ].join('\n')
-  },
-  {
-    id:'builtin_bug_hunter',
-    name:'Bug Hunter',
-    trigger:'bug',
-    summary:'Diagnoses root causes step-by-step and outputs exact minimal fixes',
-    builtin:true,
-    instructions:[
-      '# Bug Hunter',
-      '- Trace the execution flow and state transitions step-by-step to identify the exact root cause before proposing changes.',
-      '- Briefly explain why the bug happens and which edge cases trigger it.',
-      '- Output the exact minimal, surgical fix required without rewriting unrelated working code.'
-    ].join('\n')
-  },
-  {
-    id:'builtin_ui_pro',
-    name:'UI & Tailwind Pro',
-    trigger:'ui',
-    summary:'Builds responsive, mobile-first dark-mode UI components',
-    builtin:true,
-    instructions:[
-      '# UI & Tailwind Pro',
-      '- Build responsive, mobile-first dark-mode UI components with polished visual hierarchy, clean typography, and smooth spring micro-interactions.',
-      '- Respect mobile safe areas (`env(safe-area-inset-top)`, `env(safe-area-inset-bottom)`), touch targets (>= 40px), and high-contrast accessible color pairings.',
-      '- Prefer clean Tailwind utility classes when Tailwind is present, or self-contained modern CSS variables with zero external bloat.'
-    ].join('\n')
-  }
-];
-
-function sanitizeSkillTrigger(v){
-  return String(v||'').trim().replace(/^\/+/, '').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'');
-}
-function loadCustomSkills(){
+/* === Simple GitHub Link Skills === */
+function loadGhSkills(){
   try{
     const arr=JSON.parse(LS('skills'));
     if(Array.isArray(arr)){
-      return arr.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&typeof x.instructions==='string')
+      return arr
+        .filter(x=>x&&typeof x.id==='string'&&typeof x.url==='string'&&typeof x.content==='string')
         .map(x=>({
           id:x.id,
-          name:x.name.trim(),
-          trigger:sanitizeSkillTrigger(x.trigger||x.name)||'skill',
-          instructions:x.instructions,
-          builtin:false
+          name:String(x.name||'Skill').trim()||'Skill',
+          url:x.url.trim(),
+          content:x.content,
+          enabled:x.enabled!==false
         }));
     }
   }catch(e){}
   return [];
 }
-function saveCustomSkills(list){
-  SS('skills',JSON.stringify(list));
+function saveGhSkills(){
+  SS('skills',JSON.stringify(ghSkills));
 }
-function loadActiveSkillIds(){
-  try{
-    const arr=JSON.parse(LS('active_skills'));
-    if(Array.isArray(arr))return arr.filter(id=>typeof id==='string');
-  }catch(e){}
-  return [];
-}
-function saveActiveSkillIds(ids){
-  SS('active_skills',JSON.stringify(ids));
-}
-function getAllSkills(){
-  return BUILTIN_SKILLS.concat(customSkills);
-}
+let ghSkills=loadGhSkills();
 
-let customSkills=loadCustomSkills();
-let activeSkillIds=loadActiveSkillIds();
-let slashOpen=false,slashMatches=[],slashIdx=0;
+function parseGitHubSkillUrl(input){
+  let raw=String(input||'').trim();
+  if(!raw)throw new Error('Paste a GitHub Skill URL first.');
+  if(!/^https?:\/\//i.test(raw))raw='https://'+raw;
+  let u;
+  try{u=new URL(raw)}catch(e){throw new Error('Invalid URL.')}
+  const host=u.hostname.toLowerCase();
+  const segs=u.pathname.replace(/^\/+|\/+$/g,'').split('/').filter(Boolean);
 
-function syncSkillsScrim(){
-  const any=$('#drawer').classList.contains('open')
-    ||$('#files').classList.contains('open')
-    ||$('#models').classList.contains('open')
-    ||$('#skillsSheet').classList.contains('open');
-  $('#scrim').classList.toggle('open',any);
-}
-function openSkills(o){
-  if(o){
-    $('#drawer').classList.remove('open');
-    renderSkillsSheet();
+  if(host==='raw.githubusercontent.com'){
+    if(segs.length<3)throw new Error('Invalid raw GitHub URL.');
+    const [owner,repo,branch,...rest]=segs;
+    const pathStr=rest.join('/');
+    const looksFile=/\.[a-z0-9]{1,8}$/i.test(rest[rest.length-1]||'');
+    const base='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+(pathStr?'/'+pathStr:'');
+    const candidates=looksFile?[base]:[base+'/SKILL.md',base+'/skill.md',base];
+    return {
+      sourceUrl:u.href,
+      owner,repo,branch,
+      path:looksFile?pathStr:(pathStr?pathStr+'/SKILL.md':'SKILL.md'),
+      folderName:looksFile?(rest.length>1?rest[rest.length-2]:repo):(rest[rest.length-1]||repo),
+      candidates
+    };
   }
-  $('#skillsSheet').classList.toggle('open',o);
-  syncSkillsScrim();
-}
-$('#scrim').addEventListener('click',()=>{
-  if($('#skillsSheet').classList.contains('open'))openSkills(false);
-});
-$('#skillsBtn').onclick=()=>openSkills(true);
-$('#drawerSkillsBtn').onclick=()=>openSkills(true);
-$('#closeS').onclick=()=>openSkills(false);
 
-function toggleSkillActive(id){
-  const i=activeSkillIds.indexOf(id);
-  if(i>-1)activeSkillIds.splice(i,1);
-  else activeSkillIds.push(id);
-  saveActiveSkillIds(activeSkillIds);
-  paintSkillsBadge();
-  renderSkillsSheet();
-}
-
-function paintSkillsBadge(){
-  const validIds=new Set(getAllSkills().map(s=>s.id));
-  const clean=activeSkillIds.filter(id=>validIds.has(id));
-  if(clean.length!==activeSkillIds.length){
-    activeSkillIds=clean;
-    saveActiveSkillIds(activeSkillIds);
+  if(host==='github.com'||host==='www.github.com'){
+    if(segs.length<2)throw new Error('Invalid GitHub repository URL.');
+    const owner=segs[0],repo=segs[1].replace(/\.git$/i,'');
+    if(segs.length>=4&&(segs[2]==='blob'||segs[2]==='tree')){
+      const kind=segs[2];
+      const branch=segs[3];
+      const rest=segs.slice(4);
+      const pathStr=rest.join('/');
+      const base='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+(pathStr?'/'+pathStr:'');
+      if(kind==='blob'){
+        return {
+          sourceUrl:u.href,
+          owner,repo,branch,
+          path:pathStr,
+          folderName:rest.length>1?rest[rest.length-2]:(rest[0]||repo).replace(/\.md$/i,''),
+          candidates:[base]
+        };
+      }
+      const looksFile=/\.[a-z0-9]{1,8}$/i.test(rest[rest.length-1]||'');
+      const candidates=looksFile?[base]:[base+'/SKILL.md',base+'/skill.md'];
+      return {
+        sourceUrl:u.href,
+        owner,repo,branch,
+        path:looksFile?pathStr:(pathStr?pathStr+'/SKILL.md':'SKILL.md'),
+        folderName:looksFile?(rest.length>1?rest[rest.length-2]:repo):(rest[rest.length-1]||repo),
+        candidates
+      };
+    }
+    if(segs.length===2){
+      return {
+        sourceUrl:u.href,
+        owner,repo,branch:'main',
+        path:'SKILL.md',
+        folderName:repo,
+        candidates:[
+          'https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/SKILL.md',
+          'https://raw.githubusercontent.com/'+owner+'/'+repo+'/master/SKILL.md',
+          'https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/skill.md',
+          'https://raw.githubusercontent.com/'+owner+'/'+repo+'/master/skill.md'
+        ]
+      };
+    }
+    throw new Error('Use a GitHub blob, tree folder, or raw.githubusercontent.com URL.');
   }
-  const n=activeSkillIds.length;
-  const badge=$('#skillsBadge');
-  const btn=$('#skillsBtn');
-  badge.textContent=String(n);
-  badge.hidden=n===0;
-  btn.classList.toggle('has-active',n>0);
-  const sub=$('#drawerSkillsSub');
-  if(sub){
-    sub.textContent=n?(n+' active • Manage or create SKILL.md'):'Manage starter & custom SKILL.md';
+
+  return {
+    sourceUrl:u.href,
+    owner:'',repo:'',branch:'',path:'',
+    folderName:(segs[segs.length-1]||host).replace(/\.md$/i,''),
+    candidates:[u.href]
+  };
+}
+
+async function fetchGitHubSkillText(inputUrl){
+  const info=parseGitHubSkillUrl(inputUrl);
+  let lastStatus='';
+  for(const rawUrl of info.candidates){
+    try{
+      const sep=rawUrl.includes('?')?'&':'?';
+      const r=await fetch(rawUrl+sep+'t='+Date.now());
+      if(r.ok){
+        const text=await r.text();
+        if(text&&text.trim())return {text:text.trim(),info,resolvedUrl:rawUrl};
+      }else{
+        lastStatus=String(r.status);
+      }
+    }catch(e){}
   }
-}
-
-function skillPreviewText(sk){
-  if(sk.summary)return sk.summary;
-  const cleaned=String(sk.instructions||'')
-    .replace(/^---[\s\S]*?---\s*/,'')
-    .replace(/[#>*_`\-]+/g,' ')
-    .replace(/\s+/g,' ')
-    .trim();
-  return cleaned||'Custom Markdown skill instructions';
-}
-
-function resetSkillForm(){
-  $('#skEditId').value='';
-  $('#skName').value='';
-  $('#skTrigger').value='';
-  $('#skBody').value='';
-  $('#saveSkBtn').textContent='Save Skill';
-  $('#skFormWrap').style.display='none';
-  $('#toggleSkForm').textContent='+ Create Custom Skill';
-}
-
-$('#toggleSkForm').onclick=()=>{
-  const wrap=$('#skFormWrap');
-  const showing=wrap.style.display!=='none';
-  if(showing){
-    resetSkillForm();
-  }else{
-    $('#skEditId').value='';
-    $('#saveSkBtn').textContent='Save Skill';
-    wrap.style.display='block';
-    $('#toggleSkForm').textContent='Close Form';
-    $('#skName').focus();
+  /* Fallback for private GitHub repos when a PAT is saved in Settings */
+  const pat=LS('pat');
+  if(pat&&info.owner&&info.repo){
+    const tryPaths=info.path?[info.path]:['SKILL.md'];
+    if(/\/SKILL\.md$/.test(tryPaths[0])||tryPaths[0]==='SKILL.md'){
+      tryPaths.push(tryPaths[0].replace(/SKILL\.md$/,'skill.md'));
+    }
+    for(const p of tryPaths){
+      try{
+        const refQ=info.branch?('?ref='+encodeURIComponent(info.branch)):'';
+        const r=await fetch('https://api.github.com/repos/'+info.owner+'/'+info.repo+'/contents/'+encPath(p)+refQ,{
+          headers:{
+            Accept:'application/vnd.github.raw+json',
+            Authorization:'Bearer '+pat,
+            'X-GitHub-Api-Version':'2022-11-28'
+          }
+        });
+        if(r.ok){
+          const text=await r.text();
+          if(text&&text.trim())return {text:text.trim(),info,resolvedUrl:info.candidates[0]};
+        }else{
+          lastStatus=String(r.status);
+        }
+      }catch(e){}
+    }
   }
-};
-$('#cancelSkForm').onclick=resetSkillForm;
+  throw new Error('Could not fetch SKILL.md from GitHub'+(lastStatus?' (HTTP '+lastStatus+')':'')+'. Check the URL and repo visibility.');
+}
 
-/* Convenience: auto-fill Name & Trigger if raw SKILL.md with YAML frontmatter is pasted */
-$('#skBody').addEventListener('input',()=>{
-  if($('#skName').value.trim())return;
-  const val=$('#skBody').value;
-  const fm=val.match(/^---\s*\n([\s\S]*?)\n---/);
+function extractSkillTitle(markdown,info){
+  const text=String(markdown||'');
+  const fm=text.match(/^---\s*\n([\s\S]*?)\n---/);
   if(fm){
     const nm=fm[1].match(/^name\s*:\s*(.+)$/im);
     if(nm){
-      const rawName=nm[1].trim().replace(/^["']|["']$/g,'');
-      if(rawName){
-        $('#skName').value=rawName;
-        if(!$('#skTrigger').value.trim())$('#skTrigger').value=sanitizeSkillTrigger(rawName);
+      const val=nm[1].trim().replace(/^["']|["']$/g,'');
+      if(val)return val;
+    }
+  }
+  const body=fm?text.slice(fm[0].length):text;
+  const hd=body.match(/^#\s+(.+)$/m);
+  if(hd){
+    const val=hd[1].trim().replace(/[*_`#]+/g,'').trim();
+    if(val)return val;
+  }
+  const fallback=(info&&(info.folderName||info.repo))||'GitHub Skill';
+  return decodeURIComponent(fallback).replace(/\.md$/i,'');
+}
+
+function shortSkillSource(url){
+  try{
+    const u=new URL(url);
+    const segs=u.pathname.replace(/^\/+|\/+$/g,'').split('/').filter(Boolean);
+    const host=u.hostname.toLowerCase();
+    if(host==='raw.githubusercontent.com'&&segs.length>=4){
+      return segs[0]+'/'+segs[1]+'/'+segs.slice(3).join('/');
+    }
+    if((host==='github.com'||host==='www.github.com')&&segs.length>=2){
+      if(segs.length>=4&&(segs[2]==='blob'||segs[2]==='tree')){
+        const rest=segs.slice(4).join('/');
+        return segs[0]+'/'+segs[1]+(rest?'/'+rest:'');
       }
+      return segs[0]+'/'+segs[1];
     }
+    return host+u.pathname;
+  }catch(e){
+    return String(url||'');
   }
-});
-$('#skName').addEventListener('input',()=>{
-  if(!$('#skEditId').value&&!$('#skTrigger').dataset.touched){
-    $('#skTrigger').value=sanitizeSkillTrigger($('#skName').value);
-  }
-});
-$('#skTrigger').addEventListener('input',()=>{
-  $('#skTrigger').dataset.touched=$('#skTrigger').value.trim()?'1':'';
-});
+}
 
-$('#skForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const name=$('#skName').value.trim();
-  const trigger=sanitizeSkillTrigger($('#skTrigger').value||name);
-  const instructions=$('#skBody').value.trim();
-  if(!name||!trigger||!instructions){
-    toast('Fill in Name, Slash trigger, and Instructions.');
-    return;
-  }
-  const editId=$('#skEditId').value;
-  if(editId){
-    const idx=customSkills.findIndex(s=>s.id===editId);
-    if(idx>-1)customSkills[idx]={...customSkills[idx],name,trigger,instructions};
-    toast('Updated skill "'+name+'"');
-  }else{
-    const id='custom_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);
-    customSkills.push({id,name,trigger,instructions,builtin:false});
-    if(!activeSkillIds.includes(id)){
-      activeSkillIds.push(id);
-      saveActiveSkillIds(activeSkillIds);
-    }
-    toast('Created & enabled "/'+trigger+'"');
-  }
-  saveCustomSkills(customSkills);
-  $('#skTrigger').dataset.touched='';
-  resetSkillForm();
-  paintSkillsBadge();
-  renderSkillsSheet();
-});
-
-function renderSkillsSheet(){
-  const L=$('#skList');
+function renderGhSkills(){
+  const L=$('#ghSkillList');
+  const emptyNote=$('#ghSkillEmpty');
   L.innerHTML='';
-  const all=getAllSkills();
-  all.forEach(sk=>{
-    const isOn=activeSkillIds.includes(sk.id);
-    const card=document.createElement('div');
-    card.className='sk-card'+(isOn?' active':'');
-    card.innerHTML=
-      '<div class="sk-top">'+
-        '<div class="sk-meta">'+
-          '<div class="sk-title-line">'+
-            '<span class="sk-name">'+esc(sk.name)+'</span>'+
-            '<span class="sk-trig">/'+esc(sk.trigger)+'</span>'+
-            '<span class="sk-tag">'+(sk.builtin?'Starter':'Custom')+'</span>'+
-          '</div>'+
-          '<div class="sk-desc">'+esc(skillPreviewText(sk))+'</div>'+
-        '</div>'+
-        '<button class="sw'+(isOn?' on':'')+'" type="button" aria-label="Toggle '+esc(sk.name)+'"></button>'+
-      '</div>';
-    card.querySelector('.sw').onclick=()=>toggleSkillActive(sk.id);
-    if(!sk.builtin){
-      const acts=document.createElement('div');
-      acts.className='sk-acts';
-      const editBtn=document.createElement('button');
-      editBtn.type='button';
-      editBtn.textContent='Edit';
-      editBtn.onclick=()=>{
-        $('#skEditId').value=sk.id;
-        $('#skName').value=sk.name;
-        $('#skTrigger').value=sk.trigger;
-        $('#skTrigger').dataset.touched='1';
-        $('#skBody').value=sk.instructions;
-        $('#saveSkBtn').textContent='Update Skill';
-        $('#skFormWrap').style.display='block';
-        $('#toggleSkForm').textContent='Close Form';
-        $('#skillsSheet').scrollTop=0;
-      };
-      const delBtn=document.createElement('button');
-      delBtn.type='button';
-      delBtn.className='sk-del';
-      delBtn.textContent='Delete';
-      delBtn.onclick=()=>{
-        customSkills=customSkills.filter(x=>x.id!==sk.id);
-        activeSkillIds=activeSkillIds.filter(x=>x!==sk.id);
-        saveCustomSkills(customSkills);
-        saveActiveSkillIds(activeSkillIds);
-        paintSkillsBadge();
-        renderSkillsSheet();
-        toast('Deleted skill "'+sk.name+'"');
-      };
-      acts.appendChild(editBtn);
-      acts.appendChild(delBtn);
-      card.appendChild(acts);
-    }
-    L.appendChild(card);
-  });
-}
-
-/* Extract slash-command skill from latest real user message in history */
-function findSlashSkillInText(text){
-  if(typeof text!=='string')return null;
-  const trimmed=text.trim();
-  const candidates=[trimmed];
-  const lastBlockIdx=trimmed.lastIndexOf('\n\n');
-  if(lastBlockIdx>-1)candidates.push(trimmed.slice(lastBlockIdx+2).trim());
-  const all=getAllSkills();
-  for(const cand of candidates){
-    const m=cand.match(/^\/([a-zA-Z0-9_-]+)(?:\s|$)/);
-    if(m){
-      const trig=m[1].toLowerCase();
-      const hit=all.find(s=>s.trigger.toLowerCase()===trig);
-      if(hit)return hit;
-    }
-  }
-  return null;
-}
-
-function buildSkillPrompt(h){
-  const all=getAllSkills();
-  const byId=new Map(all.map(s=>[s.id,s]));
-  const chosen=[];
-  const seen=new Set();
-
-  activeSkillIds.forEach(id=>{
-    const sk=byId.get(id);
-    if(sk&&!seen.has(sk.id)){seen.add(sk.id);chosen.push(sk)}
-  });
-
-  if(Array.isArray(h)){
-    for(let i=h.length-1;i>=0;i--){
-      const msg=h[i];
-      if(!msg||msg.role!=='user'||typeof msg.content!=='string')continue;
-      if(/^\[(TOOL_RESULT|SYSTEM)/.test(msg.content.trim()))continue;
-      const slashHit=findSlashSkillInText(msg.content);
-      if(slashHit&&!seen.has(slashHit.id)){
-        seen.add(slashHit.id);
-        chosen.push(slashHit);
-      }
-      break;
-    }
-  }
-
-  if(!chosen.length)return '';
-  return chosen.map(sk=>'### Skill: '+sk.name+' (/'+sk.trigger+')\n'+sk.instructions.trim()).join('\n\n---\n\n');
-}
-
-/* Floating Slash-Command Popup Menu above #box */
-function closeSlashMenu(){
-  slashOpen=false;
-  slashMatches=[];
-  slashIdx=0;
-  $('#slashMenu').classList.remove('open');
-}
-
-function selectSlashSkill(sk){
-  const inp=$('#in');
-  inp.value='/'+sk.trigger+' ';
-  fit();
-  closeSlashMenu();
-  inp.focus();
-  inp.setSelectionRange(inp.value.length,inp.value.length);
-}
-
-function renderSlashMenu(){
-  const menu=$('#slashMenu');
-  if(!slashMatches.length){closeSlashMenu();return}
-  menu.innerHTML='<div class="sm-hdr">Skills • Slash Commands</div>';
-  slashMatches.forEach((sk,idx)=>{
-    const btn=document.createElement('button');
-    btn.type='button';
-    btn.className='sm-item'+(idx===slashIdx?' hi':'');
-    btn.setAttribute('role','option');
-    const isOn=activeSkillIds.includes(sk.id);
-    btn.innerHTML=
-      '<div class="sm-main">'+
-        '<div class="sm-row">'+
-          '<span class="sk-trig">/'+esc(sk.trigger)+'</span>'+
-          '<span class="sm-name">'+esc(sk.name)+'</span>'+
-        '</div>'+
-        '<div class="sm-sub">'+esc(skillPreviewText(sk))+'</div>'+
+  if(emptyNote)emptyNote.style.display=ghSkills.length?'none':'block';
+  ghSkills.forEach(sk=>{
+    const row=document.createElement('div');
+    row.className='row sk-row';
+    row.innerHTML=
+      '<div class="sk-info">'+
+        '<div class="sk-nm">'+esc(sk.name)+'</div>'+
+        '<small title="'+esc(sk.url)+'">'+esc(shortSkillSource(sk.url))+'</small>'+
       '</div>'+
-      (isOn?'<span class="sm-dot" title="Active"></span>':'');
-    btn.onmousedown=e=>e.preventDefault();
-    btn.onclick=()=>selectSlashSkill(sk);
-    menu.appendChild(btn);
+      '<div class="sk-row-ctrl">'+
+        '<button class="sk-icbtn sync" type="button" aria-label="Refresh '+esc(sk.name)+'" title="Refresh / Sync from GitHub">'+
+          '<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>'+
+        '</button>'+
+        '<button class="sk-icbtn del" type="button" aria-label="Delete '+esc(sk.name)+'" title="Delete skill">×</button>'+
+        '<button class="sw'+(sk.enabled?' on':'')+'" type="button" aria-label="Toggle '+esc(sk.name)+'"></button>'+
+      '</div>';
+
+    const syncBtn=row.querySelector('.sync');
+    syncBtn.onclick=async ()=>{
+      if(syncBtn.disabled)return;
+      syncBtn.disabled=true;
+      syncBtn.classList.add('spin');
+      try{
+        const res=await fetchGitHubSkillText(sk.url);
+        sk.content=res.text;
+        saveGhSkills();
+        toast('Synced "'+sk.name+'"');
+      }catch(e){
+        toast(e.message||'Sync failed');
+      }finally{
+        syncBtn.disabled=false;
+        syncBtn.classList.remove('spin');
+      }
+    };
+
+    row.querySelector('.del').onclick=()=>{
+      ghSkills=ghSkills.filter(x=>x.id!==sk.id);
+      saveGhSkills();
+      renderGhSkills();
+      toast('Removed "'+sk.name+'"');
+    };
+
+    row.querySelector('.sw').onclick=()=>{
+      sk.enabled=!sk.enabled;
+      saveGhSkills();
+      renderGhSkills();
+    };
+
+    L.appendChild(row);
   });
-  slashOpen=true;
-  menu.classList.add('open');
 }
 
-function updateSlashMenu(){
-  const val=$('#in').value;
-  const m=val.match(/^\/([^\s]*)$/);
-  if(!m){closeSlashMenu();return}
-  const q=m[1].toLowerCase();
-  slashMatches=getAllSkills().filter(sk=>
-    sk.trigger.toLowerCase().includes(q)||sk.name.toLowerCase().includes(q)
-  );
-  slashIdx=0;
-  renderSlashMenu();
-}
-
-$('#in').addEventListener('input',updateSlashMenu);
-$('#in').addEventListener('keydown',e=>{
-  if(!slashOpen||!slashMatches.length)return;
-  if(e.key==='ArrowDown'){
-    e.preventDefault();e.stopImmediatePropagation();
-    slashIdx=(slashIdx+1)%slashMatches.length;
-    renderSlashMenu();
-  }else if(e.key==='ArrowUp'){
-    e.preventDefault();e.stopImmediatePropagation();
-    slashIdx=(slashIdx-1+slashMatches.length)%slashMatches.length;
-    renderSlashMenu();
-  }else if(e.key==='Enter'||e.key==='Tab'){
-    e.preventDefault();e.stopImmediatePropagation();
-    selectSlashSkill(slashMatches[slashIdx]);
-  }else if(e.key==='Escape'){
-    e.preventDefault();e.stopImmediatePropagation();
-    closeSlashMenu();
+async function addGitHubSkill(){
+  const urlEl=$('#skUrl');
+  const labelEl=$('#skLabel');
+  const btn=$('#addSkillBtn');
+  const rawUrl=urlEl.value.trim();
+  const customLabel=labelEl.value.trim();
+  if(!rawUrl){toast('Paste a GitHub Skill URL.');urlEl.focus();return}
+  btn.disabled=true;
+  btn.textContent='Fetching…';
+  try{
+    const res=await fetchGitHubSkillText(rawUrl);
+    const name=customLabel||extractSkillTitle(res.text,res.info);
+    const existing=ghSkills.find(s=>s.url===res.info.sourceUrl);
+    if(existing){
+      existing.name=name;
+      existing.content=res.text;
+      existing.enabled=true;
+      toast('Updated "'+name+'"');
+    }else{
+      ghSkills.push({
+        id:'sk_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6),
+        name,
+        url:res.info.sourceUrl,
+        content:res.text,
+        enabled:true
+      });
+      toast('Added skill "'+name+'"');
+    }
+    saveGhSkills();
+    urlEl.value='';
+    labelEl.value='';
+    renderGhSkills();
+  }catch(e){
+    toast(e.message||'Failed to load skill.');
+  }finally{
+    btn.disabled=false;
+    btn.textContent='Add Skill';
   }
-},true);
-document.addEventListener('click',e=>{
-  if(slashOpen&&!$('#slashMenu').contains(e.target)&&e.target!==$('#in'))closeSlashMenu();
-});
+}
 
-paintSkillsBadge();
+$('#addSkillBtn').onclick=addGitHubSkill;
+$('#skUrl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addGitHubSkill()}});
+$('#skLabel').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addGitHubSkill()}});
+
+function buildSkillPrompt(){
+  const active=ghSkills.filter(s=>s.enabled&&s.content&&s.content.trim());
+  if(!active.length)return '';
+  return active.map(s=>'### Skill: '+s.name+'\n'+s.content.trim()).join('\n\n---\n\n');
+}
+
+renderGhSkills();
 </script>
 </body>
 </html>
