@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="App icon">
+  <rect width="512" height="512" fill="#D97757"/>
+  <g fill="#FAF6EF">
+    <path d="M256 88 L277 233 Q256 249 235 233 Z"/>
+    <path d="M256 424 L236 279 Q256 263 276 279 Z"/>
+    <path d="M88 256 L233 235 Q249 256 233 277 Z"/>
+    <path d="M424 256 L279 277 Q263 256 279 235 Z"/>
+    <g transform="rotate(45 256 256)">
+      <path d="M256 118 L275 236 Q256 250 237 236 Z"/>
+      <path d="M256 394 L237 276 Q256 262 275 276 Z"/>
+      <path d="M118 256 L236 237 Q250 256 236 275 Z"/>
+      <path d="M394 256 L276 275 Q262 256 276 237 Z"/>
+    </g>
+    <circle cx="256" cy="256" r="26"/>
+  </g>
+</svg>

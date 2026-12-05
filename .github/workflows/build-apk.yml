@@ -13,10 +13,17 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Install & Build Android
+      - name: Install & add Android platform
         run: |
           npm install
           npx cap add android
+      - name: Generate launcher icons
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin
+          bash resources/android-icons.sh
+      - name: Sync web assets & build APK
+        run: |
           npx cap sync android
           cd android && ./gradlew assembleDebug
       - name: Upload APK
@@ -24,4 +31,3 @@ jobs:
         with:
           name: Claude-Custom-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
