@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#171716">
 <title>Claude</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%20width=%2264%22%20height=%2264%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214.1%22%20fill=%22%23D97757%22/%3E%3Cg%20fill=%22%23F3F1EA%22%3E%3Ccircle%20cx=%2232.0%22%20cy=%2232.0%22%20r=%224.2%22/%3E%3Cpath%20d=%22M33.1%2028.8L33.5%2010.8A1.5%201.5%200%200%200%2030.5%2010.8L30.9%2028.8Z%22/%3E%3Cpath%20d=%22M34.5%2029.8L42.3%2017.1A1.5%201.5%200%200%200%2039.8%2015.6L32.6%2028.7Z%22/%3E%3Cpath%20d=%22M35.3%2031.4L50.3%2023.1A1.5%201.5%200%200%200%2048.9%2020.6L34.2%2029.5Z%22/%3E%3Cpath%20d=%22M35.2%2033.1L49.6%2033.5A1.5%201.5%200%200%200%2049.6%2030.5L35.2%2030.9Z%22/%3E%3Cpath%20d=%22M34.2%2034.5L49.7%2043.9A1.5%201.5%200%200%200%2051.1%2041.3L35.3%2032.6Z%22/%3E%3Cpath%20d=%22M32.6%2035.3L39.8%2048.4A1.5%201.5%200%200%200%2042.3%2046.9L34.5%2034.2Z%22/%3E%3Cpath%20d=%22M30.9%2035.2L30.5%2052.3A1.5%201.5%200%200%200%2033.5%2052.3L33.1%2035.2Z%22/%3E%3Cpath%20d=%22M29.5%2034.2L21.9%2046.5A1.5%201.5%200%200%200%2024.5%2048.0L31.4%2035.3Z%22/%3E%3Cpath%20d=%22M28.7%2032.6L12.9%2041.3A1.5%201.5%200%200%200%2014.3%2043.9L29.8%2034.5Z%22/%3E%3Cpath%20d=%22M28.8%2030.9L13.9%2030.5A1.5%201.5%200%200%200%2013.9%2033.5L28.8%2033.1Z%22/%3E%3Cpath%20d=%22M29.8%2029.5L15.1%2020.6A1.5%201.5%200%200%200%2013.7%2023.1L28.7%2031.4Z%22/%3E%3Cpath%20d=%22M31.4%2028.7L24.5%2016.0A1.5%201.5%200%200%200%2021.9%2017.5L29.5%2029.8Z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
 <style>
 :root{
   --bg:#171716;
@@ -780,6 +782,159 @@ body.code #addm .repo{display:block}
   .cw{display:none}
   .mpill .ml{max-width:86px}
 }
+
+/* === Modular Skills System Additions === */
+#bar{position:relative}
+.sk-pill{gap:5px;padding:6px 9px}
+.sk-pill svg{width:15px;height:15px;stroke:var(--acc);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sk-pill.has-active{border-color:var(--acc);background:rgba(217,119,87,.12);color:var(--acc2)}
+.sk-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:17px;
+  height:17px;
+  padding:0 5px;
+  border-radius:999px;
+  background:var(--acc);
+  color:#171716;
+  font-size:11px;
+  font-weight:700;
+  line-height:1;
+}
+.sk-badge[hidden]{display:none}
+.sk-drawer-row{width:100%;text-align:left}
+.sk-drawer-row:active{background:var(--surf2)}
+.sk-drawer-chev{color:var(--mut);font-size:20px;line-height:1;padding-left:6px}
+#skillsSheet{
+  left:0;
+  right:0;
+  bottom:0;
+  max-width:720px;
+  margin:auto;
+  transform:translateY(106%);
+  border-bottom:0;
+  border-radius:24px 24px 0 0;
+  padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 18px);
+  max-height:86%;
+  overflow-y:auto;
+}
+#skillsSheet.open{transform:translateY(0)}
+#skFormWrap{
+  background:var(--surf);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px 14px 14px;
+  margin-bottom:12px;
+  animation:msgIn .26s var(--spring) both;
+}
+#skFormWrap label.f:first-of-type{margin-top:2px}
+#skBody{font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;min-height:110px}
+.sk-form-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.sk-card{
+  background:var(--surf);
+  border:1px solid rgba(54,54,50,.65);
+  border-radius:14px;
+  padding:12px 14px;
+  margin-bottom:8px;
+  transition:border-color .2s ease,background-color .2s ease;
+}
+.sk-card.active{
+  border-color:var(--acc);
+  background:rgba(217,119,87,.09);
+}
+.sk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sk-meta{flex:1;min-width:0}
+.sk-title-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sk-name{font-weight:600;font-size:15px;color:var(--tx)}
+.sk-trig{
+  font:12px ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:var(--acc2);
+  background:rgba(217,119,87,.14);
+  border:1px solid rgba(217,119,87,.3);
+  border-radius:7px;
+  padding:1px 6px;
+}
+.sk-tag{
+  font-size:10.5px;
+  color:var(--mut);
+  background:var(--surf2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:1px 5px;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+.sk-desc{
+  margin-top:4px;
+  font-size:12.5px;
+  color:var(--mut);
+  line-height:1.4;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.sk-acts{display:flex;gap:6px;margin-top:8px}
+.sk-acts button{
+  font-size:12px;
+  padding:4px 9px;
+  border-radius:8px;
+  background:var(--surf2);
+  border:1px solid var(--line);
+  color:var(--tx);
+}
+.sk-acts .sk-del{color:var(--acc2);border-color:rgba(217,119,87,.35)}
+#slashMenu{
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:calc(100% + 4px);
+  z-index:42;
+  background:var(--surf2);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:6px;
+  max-height:240px;
+  overflow-y:auto;
+  box-shadow:0 12px 32px rgba(0,0,0,.52);
+  opacity:0;
+  transform:translateY(8px) scale(.97);
+  pointer-events:none;
+  transition:transform .22s var(--spring),opacity .18s ease;
+}
+#slashMenu.open{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+}
+.sm-hdr{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  color:var(--mut);
+  padding:4px 10px 6px;
+  font-weight:600;
+}
+.sm-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  text-align:left;
+  padding:9px 10px;
+  border-radius:10px;
+}
+.sm-item:active,.sm-item.hi{background:var(--surf)}
+.sm-item .sm-main{flex:1;min-width:0}
+.sm-item .sm-row{display:flex;align-items:center;gap:6px}
+.sm-item .sm-name{font-size:14px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sm-item .sm-sub{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+.sm-dot{width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
+@media (max-width:420px){
+  .skw{display:none}
+  .sk-pill{padding:6px 8px}
+}
 </style>
 </head>
 <body>
@@ -788,6 +943,7 @@ body.code #addm .repo{display:block}
     <header>
       <button class="ib" id="menu" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
       <h1>Claude</h1>
+      <button class="mpill sk-pill" id="skillsBtn" aria-label="Skills"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg><span class="skw">Skills</span><span class="sk-badge" id="skillsBadge" hidden>0</span></button>
       <button class="mpill" data-m aria-label="Choose model"><span class="ml">Auto</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
       <button class="pill" id="codeSw" aria-label="Claude Code Mode">&lt;/&gt;<span class="cw">&nbsp;Code</span><span class="sw"></span></button>
       <button class="ib" id="newchat" aria-label="New chat"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>
@@ -810,6 +966,7 @@ body.code #addm .repo{display:block}
   </div>
 
   <div id="bar">
+    <div id="slashMenu" role="listbox" aria-label="Skills slash commands"></div>
     <div id="atts"></div>
     <div id="box">
       <button class="ib" id="plus" aria-label="Add file"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -839,6 +996,8 @@ body.code #addm .repo{display:block}
     <label class="f" for="sysT">System prompt</label>
     <textarea id="sysT" rows="4" placeholder="You are a helpful coding assistant."></textarea>
   </div>
+
+  <button class="row sk-drawer-row" id="drawerSkillsBtn" type="button"><div>Skills<small id="drawerSkillsSub">Manage starter &amp; custom SKILL.md</small></div><span class="sk-drawer-chev">›</span></button>
   <div class="grp">Fallback model priority</div>
   <div id="fbList"></div>
   <p class="note" style="padding-top:2px">Top model is tried first. Your Worker moves down the list if one fails.</p>
@@ -895,6 +1054,34 @@ body.code #addm .repo{display:block}
     <label class="f" for="codeSel">Coder</label>
     <select id="codeSel"></select>
   </div>
+</section>
+
+<section class="sheet" id="skillsSheet">
+  <div class="handle"></div>
+  <div class="sh">
+    <h3>Skills</h3>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button class="btn" id="toggleSkForm" type="button">+ Create Custom Skill</button>
+      <button class="ib" id="closeS" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div id="skFormWrap" style="display:none">
+    <form id="skForm">
+      <input type="hidden" id="skEditId" value="">
+      <label class="f" for="skName">Skill Name</label>
+      <input id="skName" type="text" placeholder="e.g. Capacitor Expert" autocomplete="off" required>
+      <label class="f" for="skTrigger">Slash Trigger</label>
+      <input id="skTrigger" type="text" placeholder="e.g. cap (invoked as /cap)" autocomplete="off" autocapitalize="off" required>
+      <label class="f" for="skBody">Markdown Instructions (SKILL.md)</label>
+      <textarea id="skBody" rows="6" placeholder="Paste raw SKILL.md Markdown instructions here…" required></textarea>
+      <div class="sk-form-acts">
+        <button class="btn ghost" id="cancelSkForm" type="button">Cancel</button>
+        <button class="btn" id="saveSkBtn" type="submit">Save Skill</button>
+      </div>
+    </form>
+  </div>
+  <div id="skList"></div>
+  <p class="note" style="padding-top:4px">Toggle one or multiple skills active at once, or type <span class="ic">/</span> at the start of a message to invoke any skill on demand.</p>
 </section>
 
 <div id="toast"></div>
@@ -1561,6 +1748,8 @@ async function ask(url,h,m,opts={}){
     webSearch:Boolean(S.web)
   };
   if(opts.role)body.role=opts.role;
+  const skillPrompt=typeof buildSkillPrompt==='function'?buildSkillPrompt(h):'';
+  if(skillPrompt)body.skillPrompt=skillPrompt;
   const r=await fetch(url,{
     method:'POST',
     headers:{'Content-Type':'application/json'},
@@ -1718,6 +1907,417 @@ $('#newchat').onclick=()=>{
   paintMode();
   $('#msgs').innerHTML='<div id="empty"><div class="star">✺</div><h2>How can I help?</h2><div id="emptyS">Ask anything. Flip on Code to work directly on your GitHub repo.</div></div>';
 };
+
+/* === Modular Skills System === */
+const BUILTIN_SKILLS=[
+  {
+    id:'builtin_code_architect',
+    name:'Code Architect',
+    trigger:'architect',
+    summary:'Writes complete, clean, modular production code with zero placeholders',
+    builtin:true,
+    instructions:[
+      '# Code Architect',
+      '- Write complete, clean, modular, production-ready code with zero placeholders, zero `// ... existing code ...` shortcuts, and zero truncation.',
+      '- Preserve all existing APIs, contracts, and working behavior unless explicitly asked to change them.',
+      '- Structure code cleanly with clear separation of concerns, defensive error handling, and concise inline comments only where non-obvious.'
+    ].join('\n')
+  },
+  {
+    id:'builtin_bug_hunter',
+    name:'Bug Hunter',
+    trigger:'bug',
+    summary:'Diagnoses root causes step-by-step and outputs exact minimal fixes',
+    builtin:true,
+    instructions:[
+      '# Bug Hunter',
+      '- Trace the execution flow and state transitions step-by-step to identify the exact root cause before proposing changes.',
+      '- Briefly explain why the bug happens and which edge cases trigger it.',
+      '- Output the exact minimal, surgical fix required without rewriting unrelated working code.'
+    ].join('\n')
+  },
+  {
+    id:'builtin_ui_pro',
+    name:'UI & Tailwind Pro',
+    trigger:'ui',
+    summary:'Builds responsive, mobile-first dark-mode UI components',
+    builtin:true,
+    instructions:[
+      '# UI & Tailwind Pro',
+      '- Build responsive, mobile-first dark-mode UI components with polished visual hierarchy, clean typography, and smooth spring micro-interactions.',
+      '- Respect mobile safe areas (`env(safe-area-inset-top)`, `env(safe-area-inset-bottom)`), touch targets (>= 40px), and high-contrast accessible color pairings.',
+      '- Prefer clean Tailwind utility classes when Tailwind is present, or self-contained modern CSS variables with zero external bloat.'
+    ].join('\n')
+  }
+];
+
+function sanitizeSkillTrigger(v){
+  return String(v||'').trim().replace(/^\/+/, '').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'');
+}
+function loadCustomSkills(){
+  try{
+    const arr=JSON.parse(LS('skills'));
+    if(Array.isArray(arr)){
+      return arr.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&typeof x.instructions==='string')
+        .map(x=>({
+          id:x.id,
+          name:x.name.trim(),
+          trigger:sanitizeSkillTrigger(x.trigger||x.name)||'skill',
+          instructions:x.instructions,
+          builtin:false
+        }));
+    }
+  }catch(e){}
+  return [];
+}
+function saveCustomSkills(list){
+  SS('skills',JSON.stringify(list));
+}
+function loadActiveSkillIds(){
+  try{
+    const arr=JSON.parse(LS('active_skills'));
+    if(Array.isArray(arr))return arr.filter(id=>typeof id==='string');
+  }catch(e){}
+  return [];
+}
+function saveActiveSkillIds(ids){
+  SS('active_skills',JSON.stringify(ids));
+}
+function getAllSkills(){
+  return BUILTIN_SKILLS.concat(customSkills);
+}
+
+let customSkills=loadCustomSkills();
+let activeSkillIds=loadActiveSkillIds();
+let slashOpen=false,slashMatches=[],slashIdx=0;
+
+function syncSkillsScrim(){
+  const any=$('#drawer').classList.contains('open')
+    ||$('#files').classList.contains('open')
+    ||$('#models').classList.contains('open')
+    ||$('#skillsSheet').classList.contains('open');
+  $('#scrim').classList.toggle('open',any);
+}
+function openSkills(o){
+  if(o){
+    $('#drawer').classList.remove('open');
+    renderSkillsSheet();
+  }
+  $('#skillsSheet').classList.toggle('open',o);
+  syncSkillsScrim();
+}
+$('#scrim').addEventListener('click',()=>{
+  if($('#skillsSheet').classList.contains('open'))openSkills(false);
+});
+$('#skillsBtn').onclick=()=>openSkills(true);
+$('#drawerSkillsBtn').onclick=()=>openSkills(true);
+$('#closeS').onclick=()=>openSkills(false);
+
+function toggleSkillActive(id){
+  const i=activeSkillIds.indexOf(id);
+  if(i>-1)activeSkillIds.splice(i,1);
+  else activeSkillIds.push(id);
+  saveActiveSkillIds(activeSkillIds);
+  paintSkillsBadge();
+  renderSkillsSheet();
+}
+
+function paintSkillsBadge(){
+  const validIds=new Set(getAllSkills().map(s=>s.id));
+  const clean=activeSkillIds.filter(id=>validIds.has(id));
+  if(clean.length!==activeSkillIds.length){
+    activeSkillIds=clean;
+    saveActiveSkillIds(activeSkillIds);
+  }
+  const n=activeSkillIds.length;
+  const badge=$('#skillsBadge');
+  const btn=$('#skillsBtn');
+  badge.textContent=String(n);
+  badge.hidden=n===0;
+  btn.classList.toggle('has-active',n>0);
+  const sub=$('#drawerSkillsSub');
+  if(sub){
+    sub.textContent=n?(n+' active • Manage or create SKILL.md'):'Manage starter & custom SKILL.md';
+  }
+}
+
+function skillPreviewText(sk){
+  if(sk.summary)return sk.summary;
+  const cleaned=String(sk.instructions||'')
+    .replace(/^---[\s\S]*?---\s*/,'')
+    .replace(/[#>*_`\-]+/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+  return cleaned||'Custom Markdown skill instructions';
+}
+
+function resetSkillForm(){
+  $('#skEditId').value='';
+  $('#skName').value='';
+  $('#skTrigger').value='';
+  $('#skBody').value='';
+  $('#saveSkBtn').textContent='Save Skill';
+  $('#skFormWrap').style.display='none';
+  $('#toggleSkForm').textContent='+ Create Custom Skill';
+}
+
+$('#toggleSkForm').onclick=()=>{
+  const wrap=$('#skFormWrap');
+  const showing=wrap.style.display!=='none';
+  if(showing){
+    resetSkillForm();
+  }else{
+    $('#skEditId').value='';
+    $('#saveSkBtn').textContent='Save Skill';
+    wrap.style.display='block';
+    $('#toggleSkForm').textContent='Close Form';
+    $('#skName').focus();
+  }
+};
+$('#cancelSkForm').onclick=resetSkillForm;
+
+/* Convenience: auto-fill Name & Trigger if raw SKILL.md with YAML frontmatter is pasted */
+$('#skBody').addEventListener('input',()=>{
+  if($('#skName').value.trim())return;
+  const val=$('#skBody').value;
+  const fm=val.match(/^---\s*\n([\s\S]*?)\n---/);
+  if(fm){
+    const nm=fm[1].match(/^name\s*:\s*(.+)$/im);
+    if(nm){
+      const rawName=nm[1].trim().replace(/^["']|["']$/g,'');
+      if(rawName){
+        $('#skName').value=rawName;
+        if(!$('#skTrigger').value.trim())$('#skTrigger').value=sanitizeSkillTrigger(rawName);
+      }
+    }
+  }
+});
+$('#skName').addEventListener('input',()=>{
+  if(!$('#skEditId').value&&!$('#skTrigger').dataset.touched){
+    $('#skTrigger').value=sanitizeSkillTrigger($('#skName').value);
+  }
+});
+$('#skTrigger').addEventListener('input',()=>{
+  $('#skTrigger').dataset.touched=$('#skTrigger').value.trim()?'1':'';
+});
+
+$('#skForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#skName').value.trim();
+  const trigger=sanitizeSkillTrigger($('#skTrigger').value||name);
+  const instructions=$('#skBody').value.trim();
+  if(!name||!trigger||!instructions){
+    toast('Fill in Name, Slash trigger, and Instructions.');
+    return;
+  }
+  const editId=$('#skEditId').value;
+  if(editId){
+    const idx=customSkills.findIndex(s=>s.id===editId);
+    if(idx>-1)customSkills[idx]={...customSkills[idx],name,trigger,instructions};
+    toast('Updated skill "'+name+'"');
+  }else{
+    const id='custom_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);
+    customSkills.push({id,name,trigger,instructions,builtin:false});
+    if(!activeSkillIds.includes(id)){
+      activeSkillIds.push(id);
+      saveActiveSkillIds(activeSkillIds);
+    }
+    toast('Created & enabled "/'+trigger+'"');
+  }
+  saveCustomSkills(customSkills);
+  $('#skTrigger').dataset.touched='';
+  resetSkillForm();
+  paintSkillsBadge();
+  renderSkillsSheet();
+});
+
+function renderSkillsSheet(){
+  const L=$('#skList');
+  L.innerHTML='';
+  const all=getAllSkills();
+  all.forEach(sk=>{
+    const isOn=activeSkillIds.includes(sk.id);
+    const card=document.createElement('div');
+    card.className='sk-card'+(isOn?' active':'');
+    card.innerHTML=
+      '<div class="sk-top">'+
+        '<div class="sk-meta">'+
+          '<div class="sk-title-line">'+
+            '<span class="sk-name">'+esc(sk.name)+'</span>'+
+            '<span class="sk-trig">/'+esc(sk.trigger)+'</span>'+
+            '<span class="sk-tag">'+(sk.builtin?'Starter':'Custom')+'</span>'+
+          '</div>'+
+          '<div class="sk-desc">'+esc(skillPreviewText(sk))+'</div>'+
+        '</div>'+
+        '<button class="sw'+(isOn?' on':'')+'" type="button" aria-label="Toggle '+esc(sk.name)+'"></button>'+
+      '</div>';
+    card.querySelector('.sw').onclick=()=>toggleSkillActive(sk.id);
+    if(!sk.builtin){
+      const acts=document.createElement('div');
+      acts.className='sk-acts';
+      const editBtn=document.createElement('button');
+      editBtn.type='button';
+      editBtn.textContent='Edit';
+      editBtn.onclick=()=>{
+        $('#skEditId').value=sk.id;
+        $('#skName').value=sk.name;
+        $('#skTrigger').value=sk.trigger;
+        $('#skTrigger').dataset.touched='1';
+        $('#skBody').value=sk.instructions;
+        $('#saveSkBtn').textContent='Update Skill';
+        $('#skFormWrap').style.display='block';
+        $('#toggleSkForm').textContent='Close Form';
+        $('#skillsSheet').scrollTop=0;
+      };
+      const delBtn=document.createElement('button');
+      delBtn.type='button';
+      delBtn.className='sk-del';
+      delBtn.textContent='Delete';
+      delBtn.onclick=()=>{
+        customSkills=customSkills.filter(x=>x.id!==sk.id);
+        activeSkillIds=activeSkillIds.filter(x=>x!==sk.id);
+        saveCustomSkills(customSkills);
+        saveActiveSkillIds(activeSkillIds);
+        paintSkillsBadge();
+        renderSkillsSheet();
+        toast('Deleted skill "'+sk.name+'"');
+      };
+      acts.appendChild(editBtn);
+      acts.appendChild(delBtn);
+      card.appendChild(acts);
+    }
+    L.appendChild(card);
+  });
+}
+
+/* Extract slash-command skill from latest real user message in history */
+function findSlashSkillInText(text){
+  if(typeof text!=='string')return null;
+  const trimmed=text.trim();
+  const candidates=[trimmed];
+  const lastBlockIdx=trimmed.lastIndexOf('\n\n');
+  if(lastBlockIdx>-1)candidates.push(trimmed.slice(lastBlockIdx+2).trim());
+  const all=getAllSkills();
+  for(const cand of candidates){
+    const m=cand.match(/^\/([a-zA-Z0-9_-]+)(?:\s|$)/);
+    if(m){
+      const trig=m[1].toLowerCase();
+      const hit=all.find(s=>s.trigger.toLowerCase()===trig);
+      if(hit)return hit;
+    }
+  }
+  return null;
+}
+
+function buildSkillPrompt(h){
+  const all=getAllSkills();
+  const byId=new Map(all.map(s=>[s.id,s]));
+  const chosen=[];
+  const seen=new Set();
+
+  activeSkillIds.forEach(id=>{
+    const sk=byId.get(id);
+    if(sk&&!seen.has(sk.id)){seen.add(sk.id);chosen.push(sk)}
+  });
+
+  if(Array.isArray(h)){
+    for(let i=h.length-1;i>=0;i--){
+      const msg=h[i];
+      if(!msg||msg.role!=='user'||typeof msg.content!=='string')continue;
+      if(/^\[(TOOL_RESULT|SYSTEM)/.test(msg.content.trim()))continue;
+      const slashHit=findSlashSkillInText(msg.content);
+      if(slashHit&&!seen.has(slashHit.id)){
+        seen.add(slashHit.id);
+        chosen.push(slashHit);
+      }
+      break;
+    }
+  }
+
+  if(!chosen.length)return '';
+  return chosen.map(sk=>'### Skill: '+sk.name+' (/'+sk.trigger+')\n'+sk.instructions.trim()).join('\n\n---\n\n');
+}
+
+/* Floating Slash-Command Popup Menu above #box */
+function closeSlashMenu(){
+  slashOpen=false;
+  slashMatches=[];
+  slashIdx=0;
+  $('#slashMenu').classList.remove('open');
+}
+
+function selectSlashSkill(sk){
+  const inp=$('#in');
+  inp.value='/'+sk.trigger+' ';
+  fit();
+  closeSlashMenu();
+  inp.focus();
+  inp.setSelectionRange(inp.value.length,inp.value.length);
+}
+
+function renderSlashMenu(){
+  const menu=$('#slashMenu');
+  if(!slashMatches.length){closeSlashMenu();return}
+  menu.innerHTML='<div class="sm-hdr">Skills • Slash Commands</div>';
+  slashMatches.forEach((sk,idx)=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='sm-item'+(idx===slashIdx?' hi':'');
+    btn.setAttribute('role','option');
+    const isOn=activeSkillIds.includes(sk.id);
+    btn.innerHTML=
+      '<div class="sm-main">'+
+        '<div class="sm-row">'+
+          '<span class="sk-trig">/'+esc(sk.trigger)+'</span>'+
+          '<span class="sm-name">'+esc(sk.name)+'</span>'+
+        '</div>'+
+        '<div class="sm-sub">'+esc(skillPreviewText(sk))+'</div>'+
+      '</div>'+
+      (isOn?'<span class="sm-dot" title="Active"></span>':'');
+    btn.onmousedown=e=>e.preventDefault();
+    btn.onclick=()=>selectSlashSkill(sk);
+    menu.appendChild(btn);
+  });
+  slashOpen=true;
+  menu.classList.add('open');
+}
+
+function updateSlashMenu(){
+  const val=$('#in').value;
+  const m=val.match(/^\/([^\s]*)$/);
+  if(!m){closeSlashMenu();return}
+  const q=m[1].toLowerCase();
+  slashMatches=getAllSkills().filter(sk=>
+    sk.trigger.toLowerCase().includes(q)||sk.name.toLowerCase().includes(q)
+  );
+  slashIdx=0;
+  renderSlashMenu();
+}
+
+$('#in').addEventListener('input',updateSlashMenu);
+$('#in').addEventListener('keydown',e=>{
+  if(!slashOpen||!slashMatches.length)return;
+  if(e.key==='ArrowDown'){
+    e.preventDefault();e.stopImmediatePropagation();
+    slashIdx=(slashIdx+1)%slashMatches.length;
+    renderSlashMenu();
+  }else if(e.key==='ArrowUp'){
+    e.preventDefault();e.stopImmediatePropagation();
+    slashIdx=(slashIdx-1+slashMatches.length)%slashMatches.length;
+    renderSlashMenu();
+  }else if(e.key==='Enter'||e.key==='Tab'){
+    e.preventDefault();e.stopImmediatePropagation();
+    selectSlashSkill(slashMatches[slashIdx]);
+  }else if(e.key==='Escape'){
+    e.preventDefault();e.stopImmediatePropagation();
+    closeSlashMenu();
+  }
+},true);
+document.addEventListener('click',e=>{
+  if(slashOpen&&!$('#slashMenu').contains(e.target)&&e.target!==$('#in'))closeSlashMenu();
+});
+
+paintSkillsBadge();
 </script>
 </body>
 </html>
