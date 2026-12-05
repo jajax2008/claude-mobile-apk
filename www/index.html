@@ -1813,121 +1813,293 @@ function parseGitHubSkillUrl(input){
   if(!raw)throw new Error('Paste a GitHub Skill URL first.');
   if(!/^https?:\/\//i.test(raw))raw='https://'+raw;
   let u;
-  try{u=new URL(raw)}catch(e){throw new Error('Invalid URL.')}
+  try{u=new URL(raw)}catch(e){throw new Error('Invalid URL. Paste a valid GitHub repo, folder, or SKILL.md link.')}
   const host=u.hostname.toLowerCase();
   const segs=u.pathname.replace(/^\/+|\/+$/g,'').split('/').filter(Boolean);
+  const rawUrl=(o,r,b,p)=>'https://raw.githubusercontent.com/'+o+'/'+r+'/'+b+'/'+encPath(p);
+  const dedup=arr=>Array.from(new Set(arr));
+
+  const buildRootCandidates=(owner,repo,branches)=>{
+    const stripped=repo.replace(/-skill$/i,'');
+    const primaryPaths=dedup([
+      'SKILL.md',
+      ...(stripped&&stripped!==repo?['.claude/skills/'+stripped+'/SKILL.md']:[]),
+      '.claude/skills/'+repo+'/SKILL.md',
+      ...(stripped&&stripped!==repo?['skills/'+stripped+'/SKILL.md']:[]),
+      'skills/'+repo+'/SKILL.md',
+      'CLAUDE.md'
+    ]);
+    const candidates=[];
+    for(const p of primaryPaths){
+      for(const b of branches)candidates.push({url:rawUrl(owner,repo,b,p),branch:b,path:p});
+    }
+    const lastResort=branches.map(b=>({url:rawUrl(owner,repo,b,'README.md'),branch:b,path:'README.md'}));
+    return {candidates,lastResort};
+  };
 
   if(host==='raw.githubusercontent.com'){
-    if(segs.length<3)throw new Error('Invalid raw GitHub URL.');
+    if(segs.length<3)throw new Error('Invalid raw.githubusercontent.com URL.');
     const [owner,repo,branch,...rest]=segs;
     const pathStr=rest.join('/');
+    const looksMd=/\.md$/i.test(rest[rest.length-1]||'');
     const looksFile=/\.[a-z0-9]{1,8}$/i.test(rest[rest.length-1]||'');
-    const base='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+(pathStr?'/'+pathStr:'');
-    const candidates=looksFile?[base]:[base+'/SKILL.md',base+'/skill.md',base];
+    if(looksMd||looksFile){
+      return {
+        kind:'file',
+        sourceUrl:u.href,
+        owner,repo,branch,
+        branches:[branch],
+        path:pathStr,
+        folderName:rest.length>1?rest[rest.length-2]:(rest[0]||repo).replace(/\.md$/i,''),
+        candidates:[{url:u.href,branch,path:pathStr}],
+        lastResort:[]
+      };
+    }
+    if(!pathStr){
+      const built=buildRootCandidates(owner,repo,[branch]);
+      return {
+        kind:'root',
+        sourceUrl:u.href,
+        owner,repo,branch,
+        branches:[branch],
+        path:'',
+        folderName:repo,
+        candidates:built.candidates,
+        lastResort:built.lastResort
+      };
+    }
+    const skPath=pathStr+'/SKILL.md';
+    const rdPath=pathStr+'/README.md';
     return {
+      kind:'folder',
       sourceUrl:u.href,
       owner,repo,branch,
-      path:looksFile?pathStr:(pathStr?pathStr+'/SKILL.md':'SKILL.md'),
-      folderName:looksFile?(rest.length>1?rest[rest.length-2]:repo):(rest[rest.length-1]||repo),
-      candidates
+      branches:[branch],
+      path:pathStr,
+      folderName:rest[rest.length-1]||repo,
+      candidates:[{url:rawUrl(owner,repo,branch,skPath),branch,path:skPath}],
+      lastResort:[{url:rawUrl(owner,repo,branch,rdPath),branch,path:rdPath}]
     };
   }
 
   if(host==='github.com'||host==='www.github.com'){
-    if(segs.length<2)throw new Error('Invalid GitHub repository URL.');
+    if(segs.length<2)throw new Error('Invalid GitHub URL. Expected github.com/owner/repo.');
     const owner=segs[0],repo=segs[1].replace(/\.git$/i,'');
     if(segs.length>=4&&(segs[2]==='blob'||segs[2]==='tree')){
       const kind=segs[2];
       const branch=segs[3];
       const rest=segs.slice(4);
       const pathStr=rest.join('/');
-      const base='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+(pathStr?'/'+pathStr:'');
       if(kind==='blob'){
+        if(!pathStr)throw new Error('Invalid GitHub file URL.');
         return {
+          kind:'file',
           sourceUrl:u.href,
           owner,repo,branch,
+          branches:[branch],
           path:pathStr,
           folderName:rest.length>1?rest[rest.length-2]:(rest[0]||repo).replace(/\.md$/i,''),
-          candidates:[base]
+          candidates:[{url:rawUrl(owner,repo,branch,pathStr),branch,path:pathStr}],
+          lastResort:[]
         };
       }
-      const looksFile=/\.[a-z0-9]{1,8}$/i.test(rest[rest.length-1]||'');
-      const candidates=looksFile?[base]:[base+'/SKILL.md',base+'/skill.md'];
+      if(!pathStr){
+        const built=buildRootCandidates(owner,repo,[branch]);
+        return {
+          kind:'root',
+          sourceUrl:u.href,
+          owner,repo,branch,
+          branches:[branch],
+          path:'',
+          folderName:repo,
+          candidates:built.candidates,
+          lastResort:built.lastResort
+        };
+      }
+      const looksMd=/\.md$/i.test(rest[rest.length-1]||'');
+      if(looksMd){
+        return {
+          kind:'file',
+          sourceUrl:u.href,
+          owner,repo,branch,
+          branches:[branch],
+          path:pathStr,
+          folderName:rest.length>1?rest[rest.length-2]:(rest[0]||repo).replace(/\.md$/i,''),
+          candidates:[{url:rawUrl(owner,repo,branch,pathStr),branch,path:pathStr}],
+          lastResort:[]
+        };
+      }
+      const skPath=pathStr+'/SKILL.md';
+      const rdPath=pathStr+'/README.md';
       return {
+        kind:'folder',
         sourceUrl:u.href,
         owner,repo,branch,
-        path:looksFile?pathStr:(pathStr?pathStr+'/SKILL.md':'SKILL.md'),
-        folderName:looksFile?(rest.length>1?rest[rest.length-2]:repo):(rest[rest.length-1]||repo),
-        candidates
+        branches:[branch],
+        path:pathStr,
+        folderName:rest[rest.length-1]||repo,
+        candidates:[{url:rawUrl(owner,repo,branch,skPath),branch,path:skPath}],
+        lastResort:[{url:rawUrl(owner,repo,branch,rdPath),branch,path:rdPath}]
       };
     }
     if(segs.length===2){
+      const branches=['main','master'];
+      const built=buildRootCandidates(owner,repo,branches);
       return {
+        kind:'root',
         sourceUrl:u.href,
         owner,repo,branch:'main',
-        path:'SKILL.md',
+        branches,
+        path:'',
         folderName:repo,
-        candidates:[
-          'https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/SKILL.md',
-          'https://raw.githubusercontent.com/'+owner+'/'+repo+'/master/SKILL.md',
-          'https://raw.githubusercontent.com/'+owner+'/'+repo+'/main/skill.md',
-          'https://raw.githubusercontent.com/'+owner+'/'+repo+'/master/skill.md'
-        ]
+        candidates:built.candidates,
+        lastResort:built.lastResort
       };
     }
-    throw new Error('Use a GitHub blob, tree folder, or raw.githubusercontent.com URL.');
+    throw new Error('Invalid GitHub URL. Use a repo link, tree/folder link, blob/file link, or raw URL.');
   }
 
   return {
+    kind:'other',
     sourceUrl:u.href,
-    owner:'',repo:'',branch:'',path:'',
+    owner:'',repo:'',branch:'',
+    branches:[],
+    path:'',
     folderName:(segs[segs.length-1]||host).replace(/\.md$/i,''),
-    candidates:[u.href]
+    candidates:[{url:u.href,branch:'',path:''}],
+    lastResort:[]
   };
 }
 
 async function fetchGitHubSkillText(inputUrl){
   const info=parseGitHubSkillUrl(inputUrl);
-  let lastStatus='';
-  for(const rawUrl of info.candidates){
+  const pat=LS('pat');
+  let lastStatus=0;
+  let sawNetworkErr=false;
+
+  const tryRaw=async (url)=>{
     try{
-      const sep=rawUrl.includes('?')?'&':'?';
-      const r=await fetch(rawUrl+sep+'t='+Date.now());
+      const sep=url.includes('?')?'&':'?';
+      const r=await fetch(url+sep+'t='+Date.now());
+      if(r.status===200){
+        const text=await r.text();
+        if(text&&text.trim())return text.trim();
+      }else{
+        lastStatus=r.status;
+      }
+    }catch(e){
+      sawNetworkErr=true;
+    }
+    return '';
+  };
+
+  const tryContentsApi=async (branch,path)=>{
+    if(!pat||!info.owner||!info.repo||!path)return '';
+    try{
+      const refQ=branch?('?ref='+encodeURIComponent(branch)):'';
+      const r=await fetch('https://api.github.com/repos/'+info.owner+'/'+info.repo+'/contents/'+encPath(path)+refQ,{
+        headers:{
+          Accept:'application/vnd.github.raw+json',
+          Authorization:'Bearer '+pat,
+          'X-GitHub-Api-Version':'2022-11-28'
+        }
+      });
       if(r.ok){
         const text=await r.text();
-        if(text&&text.trim())return {text:text.trim(),info,resolvedUrl:rawUrl};
+        if(text&&text.trim())return text.trim();
       }else{
-        lastStatus=String(r.status);
+        lastStatus=r.status;
       }
-    }catch(e){}
-  }
-  /* Fallback for private GitHub repos when a PAT is saved in Settings */
-  const pat=LS('pat');
-  if(pat&&info.owner&&info.repo){
-    const tryPaths=info.path?[info.path]:['SKILL.md'];
-    if(/\/SKILL\.md$/.test(tryPaths[0])||tryPaths[0]==='SKILL.md'){
-      tryPaths.push(tryPaths[0].replace(/SKILL\.md$/,'skill.md'));
+    }catch(e){
+      sawNetworkErr=true;
     }
-    for(const p of tryPaths){
+    return '';
+  };
+
+  const findViaTreeApi=async ()=>{
+    if(!info.owner||!info.repo)return null;
+    const branches=Array.from(new Set([...(info.branches||[]),'main','master']));
+    const baseHeaders={Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+    for(const b of branches){
+      let r=null;
       try{
-        const refQ=info.branch?('?ref='+encodeURIComponent(info.branch)):'';
-        const r=await fetch('https://api.github.com/repos/'+info.owner+'/'+info.repo+'/contents/'+encPath(p)+refQ,{
-          headers:{
-            Accept:'application/vnd.github.raw+json',
-            Authorization:'Bearer '+pat,
-            'X-GitHub-Api-Version':'2022-11-28'
-          }
-        });
-        if(r.ok){
-          const text=await r.text();
-          if(text&&text.trim())return {text:text.trim(),info,resolvedUrl:info.candidates[0]};
-        }else{
-          lastStatus=String(r.status);
+        const headers=pat?{...baseHeaders,Authorization:'Bearer '+pat}:baseHeaders;
+        r=await fetch('https://api.github.com/repos/'+info.owner+'/'+info.repo+'/git/trees/'+encodeURIComponent(b)+'?recursive=1',{headers});
+        if(pat&&(r.status===401||r.status===403)){
+          r=await fetch('https://api.github.com/repos/'+info.owner+'/'+info.repo+'/git/trees/'+encodeURIComponent(b)+'?recursive=1',{headers:baseHeaders});
         }
-      }catch(e){}
+      }catch(e){
+        sawNetworkErr=true;
+        continue;
+      }
+      if(!r||!r.ok){
+        if(r)lastStatus=r.status;
+        continue;
+      }
+      let data=null;
+      try{data=await r.json()}catch(e){continue}
+      const blobs=(data&&Array.isArray(data.tree)?data.tree:[])
+        .filter(t=>t&&t.type==='blob'&&typeof t.path==='string');
+      const scopePrefix=(info.kind==='folder'&&info.path)?(info.path.replace(/\/+$/,'')+'/').toLowerCase():'';
+      const matches=blobs
+        .map(t=>t.path)
+        .filter(p=>(!scopePrefix||p.toLowerCase().startsWith(scopePrefix))&&/(^|\/)skill\.md$/i.test(p));
+      if(!matches.length)continue;
+      const rank=p=>{
+        if(/(^|\/)\.claude\/skills\//i.test(p))return 0;
+        if(/(^|\/)skills\//i.test(p))return 1;
+        return 2;
+      };
+      matches.sort((a,c)=>rank(a)-rank(c)||a.length-c.length);
+      const bestPath=matches[0];
+      const raw='https://raw.githubusercontent.com/'+info.owner+'/'+info.repo+'/'+b+'/'+encPath(bestPath);
+      const text=(await tryRaw(raw))||(await tryContentsApi(b,bestPath));
+      if(text){
+        const parts=bestPath.split('/');
+        const folderName=parts.length>1?parts[parts.length-2]:info.folderName;
+        return {text,info:{...info,branch:b,path:bestPath,folderName},resolvedUrl:raw};
+      }
+    }
+    return null;
+  };
+
+  /* 1. Try primary candidate raw URLs in exact priority order */
+  for(const cand of info.candidates){
+    const text=await tryRaw(cand.url);
+    if(text)return {text,info:{...info,branch:cand.branch||info.branch,path:cand.path||info.path},resolvedUrl:cand.url};
+  }
+
+  /* 2. For folder/root links, query GitHub Tree API to discover SKILL.md before falling back to README.md */
+  if(info.owner&&info.repo&&info.kind!=='file'){
+    const treeHit=await findViaTreeApi();
+    if(treeHit)return treeHit;
+  }
+
+  /* 3. Try last-resort candidates (README.md) */
+  for(const cand of (info.lastResort||[])){
+    const text=await tryRaw(cand.url);
+    if(text)return {text,info:{...info,branch:cand.branch||info.branch,path:cand.path||info.path},resolvedUrl:cand.url};
+  }
+
+  /* 4. Private repository fallback via authenticated GitHub Contents API (when PAT is saved) */
+  if(pat&&info.owner&&info.repo){
+    for(const cand of [...info.candidates,...(info.lastResort||[])]){
+      const text=await tryContentsApi(cand.branch,cand.path);
+      if(text)return {text,info:{...info,branch:cand.branch||info.branch,path:cand.path||info.path},resolvedUrl:cand.url};
     }
   }
-  throw new Error('Could not fetch SKILL.md from GitHub'+(lastStatus?' (HTTP '+lastStatus+')':'')+'. Check the URL and repo visibility.');
+
+  /* 5. Clear, actionable error message for toast */
+  if(sawNetworkErr&&!lastStatus){
+    throw new Error('Network error reaching GitHub. Check your connection and try again.');
+  }
+  if(lastStatus===401||lastStatus===403){
+    throw new Error('GitHub access denied (HTTP '+lastStatus+'). Check your PAT in Settings or rate limit.');
+  }
+  if(lastStatus===404){
+    throw new Error('No SKILL.md or README.md found (HTTP 404). Verify the link or add a PAT in Settings if the repo is private.');
+  }
+  throw new Error('Could not load skill from GitHub'+(lastStatus?' (HTTP '+lastStatus+')':'')+'. Check the URL and try again.');
 }
 
 function extractSkillTitle(markdown,info){
