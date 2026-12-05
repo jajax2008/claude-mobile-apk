@@ -912,7 +912,7 @@ const MODELS={
   groq:['Groq • Llama 3.3 70B','Llama 3.3 70B','Ultra-fast inference'],
   gemini:['Gemini Flash','Gemini Flash','Fast multimodal & long context']
 };
-const DEF_FB=['groq','nvidia','gemini'];
+const DEF_FB=['nvidia','groq','gemini'];
 const MAX_AGENT_STEPS=6;
 
 function loadFb(){
@@ -925,8 +925,8 @@ function loadFb(){
 const pick=(k,d)=>Object.prototype.hasOwnProperty.call(MODELS,LS(k))?LS(k):d;
 let model=pick('model','auto'),
     dual=LS('dual')==='1',
-    planner=pick('planner','gemini'),
-    coder=pick('coder','groq'),
+    planner=pick('planner','nvidia'),
+    coder=pick('coder','nvidia'),
     fb=loadFb(),
     lastUsedModel=LS('lastModel');
 
